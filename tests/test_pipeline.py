@@ -48,9 +48,9 @@ def test_rfm_score_range():
     assert result["M_score"].min() >= 1
     assert result["M_score"].max() <= 5
     
-    # RFM_score should be sum of R, F, M (range 3-15)
-    assert result["RFM_score"].min() >= 3
-    assert result["RFM_score"].max() <= 15
+    # RFM_score is the rounded average of R, F, M (range 1.0-5.0)
+    assert result["RFM_score"].min() >= 1.0
+    assert result["RFM_score"].max() <= 5.0
 
 
 def test_no_negative_monetary():
