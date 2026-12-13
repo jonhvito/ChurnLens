@@ -38,7 +38,7 @@ jobs:
         run: pytest
 
       - name: Build static site
-        run: python build_static.py --output dist
+        run: python build_static.py --output dist --cname churnlens.jonhvito.com.br
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
