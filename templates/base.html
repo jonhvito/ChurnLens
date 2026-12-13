@@ -26,7 +26,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="static/css/app.css">
 
     <style>
         /* Smooth transition for theme colors */
@@ -67,9 +67,9 @@
                     <span>📊</span> ChurnLens
                 </h1>
                 <nav class="flex items-center space-x-4">
-                    <a href="/"
+                    <a href="./"
                         class="text-gray-700 hover:text-gray-900 font-medium dark:text-gray-300 dark:hover:text-white">Dashboard</a>
-                    <a href="/api/summary"
+                    <a href="api/summary.json"
                         class="text-gray-700 hover:text-gray-900 font-medium dark:text-gray-300 dark:hover:text-white">API</a>
 
                     <!-- Theme Toggle Button -->

@@ -501,7 +501,7 @@
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Baixe os dados processados em formato CSV para análises
         externas</p>
     <div class="flex flex-wrap gap-4">
-        <a href="/export/customers.csv"
+        <a href="export/customers.csv"
             class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded inline-flex items-center">
             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd"
@@ -510,7 +510,7 @@
             </svg>
             Baixar Todas as Características (CSV)
         </a>
-        <a href="/export/top_risk.csv"
+        <a href="export/top_risk.csv"
             class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded inline-flex items-center">
             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd"
@@ -602,7 +602,7 @@
 
         // Recriar gráfico com dados da API
         try {
-            const response = await fetch('/api/churn_by_rfm');
+            const response = await fetch('api/churn_by_rfm.json');
             const data = await response.json();
 
             const backgroundColors = data.map(d => {
@@ -715,5 +715,5 @@
 
 
 </script>
-<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="static/js/dashboard.js"></script>
 {% endblock %}

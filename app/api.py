@@ -11,6 +11,7 @@ api = Blueprint("api", __name__, url_prefix="/api")
 
 
 @api.route("/summary")
+@api.route("/summary.json")
 def summary():
     """Get KPIs summary."""
     try:
@@ -21,6 +22,7 @@ def summary():
 
 
 @api.route("/churn_by_rfm")
+@api.route("/churn_by_rfm.json")
 def churn_by_rfm():
     """Get churn rate by RFM score."""
     try:
@@ -31,6 +33,7 @@ def churn_by_rfm():
 
 
 @api.route("/recency_hist")
+@api.route("/recency_hist.json")
 def recency_hist():
     """Get recency histogram data."""
     try:
@@ -41,6 +44,7 @@ def recency_hist():
 
 
 @api.route("/risk_summary")
+@api.route("/risk_summary.json")
 def risk_summary():
     """Get risk segment summary."""
     try:
@@ -51,6 +55,7 @@ def risk_summary():
 
 
 @api.route("/top_risk")
+@api.route("/top_risk.json")
 def top_risk():
     """Get top 50 risk customers."""
     try:

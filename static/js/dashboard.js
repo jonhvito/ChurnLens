@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 async function renderRiskAnalysis() {
     try {
-        const response = await fetch('/api/risk_summary');
+        const response = await fetch('api/risk_summary.json');
         if (!response.ok) throw new Error('Falha ao buscar dados de risco');
 
         let data = await response.json();
@@ -360,7 +360,7 @@ async function renderRFMChart() {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/churn_by_rfm');
+        const response = await fetch('api/churn_by_rfm.json');
         if (!response.ok) throw new Error('Falha na API RFM');
         const data = await response.json();
 
@@ -442,7 +442,7 @@ async function renderRecencyChart() {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/recency_hist');
+        const response = await fetch('api/recency_hist.json');
         if (!response.ok) throw new Error('Falha na API Recência');
         const data = await response.json();
 
@@ -512,7 +512,7 @@ async function loadTopRiskTable() {
     if (!tableBody) return;
 
     try {
-        const response = await fetch('/api/top_risk');
+        const response = await fetch('api/top_risk.json');
         const data = await response.json();
 
         tableBody.innerHTML = '';
@@ -583,7 +583,7 @@ window.expandChartRFM = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/churn_by_rfm');
+        const response = await fetch('api/churn_by_rfm.json');
         const data = await response.json();
         data.sort((a, b) => a.RFM_score - b.RFM_score);
 
@@ -655,7 +655,7 @@ window.expandChartRecency = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/recency_hist');
+        const response = await fetch('api/recency_hist.json');
         const data = await response.json();
 
         let labels = [], values = [];
@@ -706,7 +706,7 @@ window.expandRiskDistribution = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/risk_summary');
+        const response = await fetch('api/risk_summary.json');
         let data = await response.json();
         data.sort((a, b) => {
             const idxA = RISK_ORDER.indexOf(a.risk_segment);
@@ -755,7 +755,7 @@ window.expandRiskChurnRate = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/risk_summary');
+        const response = await fetch('api/risk_summary.json');
         let data = await response.json();
         data.sort((a, b) => {
             const idxA = RISK_ORDER.indexOf(a.risk_segment);
@@ -812,7 +812,7 @@ window.expandRiskMonetary = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/risk_summary');
+        const response = await fetch('api/risk_summary.json');
         let data = await response.json();
         data.sort((a, b) => {
             const idxA = RISK_ORDER.indexOf(a.risk_segment);
@@ -868,7 +868,7 @@ window.expandRiskFunnel = async function () {
     if (!canvas) return;
 
     try {
-        const response = await fetch('/api/risk_summary');
+        const response = await fetch('api/risk_summary.json');
         let data = await response.json();
         data.sort((a, b) => {
             const idxA = RISK_ORDER.indexOf(a.risk_segment);
